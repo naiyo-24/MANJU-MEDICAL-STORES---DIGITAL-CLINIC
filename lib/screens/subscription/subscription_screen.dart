@@ -85,8 +85,8 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
         title: Text(
           'Subscription Plans',
           style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
+            fontSize: 22,
+            fontWeight: FontWeight.w800,
             color: isDark ? Colors.white : const Color(0xFF1E293B),
           ),
         ),

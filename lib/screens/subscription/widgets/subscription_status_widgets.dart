@@ -43,8 +43,9 @@ class _SubscriptionLiveClockState extends State<SubscriptionLiveClock> {
     final textColor =
         widget.isDark ? const Color(0xFF4ADE80) : const Color(0xFF166534);
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+    return RepaintBoundary(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(10),
@@ -80,6 +81,7 @@ class _SubscriptionLiveClockState extends State<SubscriptionLiveClock> {
             ],
           ),
         ],
+      ),
       ),
     );
   }
