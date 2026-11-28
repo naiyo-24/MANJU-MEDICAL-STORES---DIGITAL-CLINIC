@@ -81,43 +81,11 @@ class SubscriptionHeaderSection extends StatelessWidget {
     final titleColor = isDark ? Colors.white : const Color(0xFF0F172A);
     final subtitleColor =
         isDark ? const Color(0xFF94A3B8) : const Color(0xFF475569);
-    final accentColor =
-        isDark ? const Color(0xFF4ADE80) : const Color(0xFF166534);
 
     return Column(
       children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-          decoration: BoxDecoration(
-            color: isDark
-                ? const Color(0xFF064E3B).withValues(alpha: 0.45)
-                : const Color(0xFFDCFCE7),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: isDark
-                  ? const Color(0xFF059669).withValues(alpha: 0.5)
-                  : const Color(0xFF86EFAC),
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.workspace_premium_rounded, size: 16, color: accentColor),
-              const SizedBox(width: 6),
-              Text(
-                'SirfBill Pharma',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: accentColor,
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 14),
         Text(
-          'All-in-One Pharmacy Suite',
+          'Power Your Entire Pharmacy & Clinic in One Plan',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: isCompact ? 24 : 32,
@@ -128,7 +96,7 @@ class SubscriptionHeaderSection extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'One Plan. Complete Access to Billing Counter, Lab Test & CRM',
+          'Fast GST Billing, Smart Inventory, Lab Reports & Patient CRM • Everything You Need To Grow Effortlessly.',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: isCompact ? 13 : 15,
