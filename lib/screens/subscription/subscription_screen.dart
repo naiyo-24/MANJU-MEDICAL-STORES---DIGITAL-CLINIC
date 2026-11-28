@@ -176,8 +176,6 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
                       selectedPlanId: _selectedPlanId,
                       onSubscribe: _handleSubscribe,
                     ),
-                    const SizedBox(height: 24),
-                    SubscriptionSummaryBar(isDark: isDark),
                     const SizedBox(height: 20),
                     SubscriptionInvoicesTable(
                       isDark: isDark,
