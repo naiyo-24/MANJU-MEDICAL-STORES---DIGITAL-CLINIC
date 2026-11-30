@@ -48,6 +48,15 @@ class _DistributorDropdownState extends ConsumerState<DistributorDropdown> {
     final renderBox = context.findRenderObject() as RenderBox?;
     if (renderBox == null) return;
     final size = renderBox.size;
+    final position = renderBox.localToGlobal(Offset.zero);
+    final mediaQuery = MediaQuery.of(context);
+    final screenHeight = mediaQuery.size.height;
+    final spaceBelow =
+        screenHeight - (position.dy + size.height) - mediaQuery.padding.bottom - 12;
+    final spaceAbove = position.dy - mediaQuery.padding.top - 12;
+    final openUpward = spaceBelow < 220 && spaceAbove > spaceBelow;
+    final maxDropdownHeight =
+        (openUpward ? spaceAbove : spaceBelow).clamp(120.0, 260.0);
 
     _overlayEntry = OverlayEntry(
       builder: (context) {
@@ -56,14 +65,17 @@ class _DistributorDropdownState extends ConsumerState<DistributorDropdown> {
           child: CompositedTransformFollower(
             link: _layerLink,
             showWhenUnlinked: false,
-            offset: Offset(0, size.height + 4),
+            targetAnchor: openUpward ? Alignment.topLeft : Alignment.bottomLeft,
+            followerAnchor:
+                openUpward ? Alignment.bottomLeft : Alignment.topLeft,
+            offset: Offset(0, openUpward ? -4 : 4),
             child: Material(
               elevation: 8,
               borderRadius: BorderRadius.circular(10),
               color: Theme.of(context).cardColor,
               shadowColor: Colors.black26,
               child: Container(
-                constraints: const BoxConstraints(maxHeight: 260),
+                constraints: BoxConstraints(maxHeight: maxDropdownHeight),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
