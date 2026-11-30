@@ -589,7 +589,7 @@ class DashboardScreen extends ConsumerWidget {
                                   ),
                                   children: [
                                     const TextSpan(
-                                      text: '© 2026 SirfBill Pharna — ',
+                                      text: '© 2026 SirfBill Pharma — ',
                                     ),
                                     TextSpan(
                                       text: 'Naiyo24 Pvt. Ltd.',
