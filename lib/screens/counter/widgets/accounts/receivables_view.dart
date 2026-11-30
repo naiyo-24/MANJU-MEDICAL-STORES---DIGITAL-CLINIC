@@ -123,12 +123,16 @@ class _ReceivablesViewState extends State<ReceivablesView> {
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 12),
-                              Text(
-                                item['entity_name']?.toString() ?? 'Unknown',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  item['entity_name']?.toString() ?? 'Unknown',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
+                                  ),
                                 ),
                               ),
                             ],
