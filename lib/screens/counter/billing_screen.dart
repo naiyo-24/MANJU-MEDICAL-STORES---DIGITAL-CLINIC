@@ -1647,7 +1647,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
     final stock = item['stock'] ?? 0;
 
     final existingIndex = _currentBill.indexWhere(
-      (element) => element['name'] == item['name'],
+      (element) => element['inventory_item_id'] == item['inventory_item_id'],
     );
 
     if (existingIndex >= 0) {
