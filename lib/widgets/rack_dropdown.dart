@@ -152,7 +152,7 @@ class _RackDropdownState extends ConsumerState<RackDropdown> {
     _overlayEntry = OverlayEntry(
       builder: (context) {
         return Positioned(
-          width: size.width,
+          width: size.width < 220 ? 220.0 : size.width,
           child: CompositedTransformFollower(
             link: _layerLink,
             showWhenUnlinked: false,
@@ -211,12 +211,16 @@ class _RackDropdownState extends ConsumerState<RackDropdown> {
                                   color: Color(0xFF166534),
                                 ),
                                 SizedBox(width: 8),
-                                Text(
-                                  '+ Add New Rack',
-                                  style: TextStyle(
-                                    color: Color(0xFF166534),
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 13,
+                                Expanded(
+                                  child: Text(
+                                    '+ Add New Rack',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: Color(0xFF166534),
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 13,
+                                    ),
                                   ),
                                 ),
                               ],
