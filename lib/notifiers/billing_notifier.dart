@@ -124,9 +124,9 @@ class BillingNotifier extends Notifier<BillingState> {
   }
 
   bool addItem(Map<String, dynamic> item) {
-    // Check if it already exists by name
+    // Check if it already exists by inventory_item_id (allows multiple batches of the same medicine)
     final index = state.currentBill.indexWhere(
-      (element) => element['name'] == item['name'],
+      (element) => element['inventory_item_id'] == item['inventory_item_id'],
     );
     if (index != -1) {
       return false; // Item already exists, don't add duplicate
