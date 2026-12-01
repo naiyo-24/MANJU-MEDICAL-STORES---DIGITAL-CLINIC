@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:linked_scroll_controller/linked_scroll_controller.dart';
 import 'widgets/inventory/inventory_dialogs.dart';
 import '../../providers/counter_providers.dart';
+import '../../providers/distributor_provider.dart';
 import 'package:go_router/go_router.dart';
 import '../../services/inventory_service.dart';
 import '../../services/export_service.dart';
@@ -652,6 +653,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
     final selectedShopId = ref.watch(selectedShopIdProvider);
     final racks = ref.watch(rackProvider).value ?? [];
     final categories = ref.watch(categoryProvider).value ?? [];
+    final distributors = ref.watch(distributorsProvider).value ?? [];
     return Container(
       color: Theme.of(context).scaffoldBackgroundColor,
       child: LayoutBuilder(
@@ -1183,11 +1185,31 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
                                                   )
                                                   .name;
 
+                                              final distributorMatch =
+                                                  medicine.distributorId != null
+                                                      ? distributors.where(
+                                                          (d) =>
+                                                              d['id']
+                                                                  ?.toString() ==
+                                                              medicine
+                                                                  .distributorId,
+                                                        )
+                                                      : const <dynamic>[];
+                                              final distributorName =
+                                                  distributorMatch.isNotEmpty
+                                                      ? (distributorMatch
+                                                              .first['name']
+                                                              ?.toString() ??
+                                                          '-')
+                                                      : (medicine.distributor ??
+                                                          '-');
+
                                               return InventoryRowRightWidget(
                                                 key: ValueKey('right_${medicine.id}_${medicine.stockQuantity}_${medicine.looseStock}'),
                                                 medicine: medicine,
                                                 rackName: rackName,
                                                 categoryName: categoryName,
+                                                distributorName: distributorName,
                                                 onTap: () =>
                                                     _showEditMedicineDialog(
                                                       medicine,
