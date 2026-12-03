@@ -50,9 +50,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
   }
 
   Future<void> _openWhatsApp() async {
-    final uri = Uri.parse(
-      'https://wa.me/919836723590?text=${Uri.encodeComponent('Hi SirfBill Pharma Team, I have an enquiry regarding the Subscription plans. Please assist.')}',
-    );
+    final uri = Uri.parse('https://wa.me/qr/ISZAOD7RHFVUI1');
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
@@ -74,7 +72,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
         leading: Padding(
           padding: const EdgeInsets.only(left: 16, top: 8, bottom: 8),
           child: Image.asset(
-            isDark ? 'assets/LOGO_DM.png' : 'assets/LOGO.png',
+            isDark ? 'assets/icon.png' : 'assets/iconn.png',
             fit: BoxFit.contain,
             alignment: Alignment.centerLeft,
           ),
