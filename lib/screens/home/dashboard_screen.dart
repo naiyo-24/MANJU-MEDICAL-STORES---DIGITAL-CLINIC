@@ -374,7 +374,7 @@ class DashboardScreen extends ConsumerWidget {
                                 isDark
                                     ? 'assets/icon.png'
                                     : 'assets/iconn.png',
-                                height: isWeb ? 260 : 170,
+                                height: isWeb ? 320 : 200,
                                 fit: BoxFit.contain,
                                 errorBuilder: (_, _, _) => const Icon(
                                   Icons.local_hospital,
