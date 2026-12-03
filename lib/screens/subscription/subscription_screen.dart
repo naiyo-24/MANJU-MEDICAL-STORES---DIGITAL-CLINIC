@@ -51,7 +51,7 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
 
   Future<void> _openWhatsApp() async {
     final uri = Uri.parse(
-      'https://wa.me/918100463128?text=${Uri.encodeComponent('Hi SirfBill Pharma Team, I have an enquiry regarding the Subscription plans. Please assist.')}',
+      'https://wa.me/918100463128?text=${Uri.encodeComponent('Hi SirfBill Pharma Support Team, I Need Assistance With SirfBill Pharma. Please help.')}',
     );
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }

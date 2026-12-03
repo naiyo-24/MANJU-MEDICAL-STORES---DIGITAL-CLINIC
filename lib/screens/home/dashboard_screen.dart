@@ -569,7 +569,7 @@ class DashboardScreen extends ConsumerWidget {
                                   isDark: isDark,
                                   onWhatsAppTap: () async {
                                     final uri = Uri.parse(
-                                      'https://wa.me/9181004 https://wa.me/qr/2EC5RV22N6W4E163128?text=${Uri.encodeComponent('Hi SirfBill Pharma Support Team, I Need Assistance With SirfBill Pharma. Please help.')}',
+                                      'https://wa.me/918100463128?text=${Uri.encodeComponent('Hi SirfBill Pharma Support Team, I Need Assistance With SirfBill Pharma. Please help.')}',
                                     );
                                     await launchUrl(
                                       uri,
@@ -577,7 +577,7 @@ class DashboardScreen extends ConsumerWidget {
                                     );
                                   },
                                   onCallTap: () async {
-                                    await launchUrl(Uri.parse('tel:+9181004 63128'));
+                                    await launchUrl(Uri.parse('tel:+918100463128'));
                                   },
                                 ),
                               ),
