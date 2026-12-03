@@ -437,15 +437,19 @@ class _CounterDashboardState extends ConsumerState<CounterDashboard> {
               },
             ),
             SizedBox(width: isDesktop ? 12 : 8),
-            Image.asset(
-              isDark ? 'assets/icon.png' : 'assets/iconn.png',
+            SizedBox(
               height: isDesktop ? 46 : 30,
-              width: isDesktop
-                  ? null
-                  : 110, // constrain width on mobile to give pills space
-              alignment: Alignment.centerLeft, // align left towards the menu
-              fit: BoxFit.contain,
-              cacheHeight: 225,
+              width: isDesktop ? 130 : 90,
+              child: OverflowBox(
+                maxHeight: isDesktop ? 115 : 75,
+                maxWidth: isDesktop ? 150 : 110,
+                alignment: Alignment.centerLeft,
+                child: Image.asset(
+                  isDark ? 'assets/icon.png' : 'assets/iconn.png',
+                  height: isDesktop ? 115 : 75,
+                  fit: BoxFit.contain,
+                ),
+              ),
             ),
 
           if (isDesktop) const SizedBox(width: 12),
