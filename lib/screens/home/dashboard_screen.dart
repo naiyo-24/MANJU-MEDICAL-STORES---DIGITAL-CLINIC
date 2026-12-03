@@ -557,7 +557,11 @@ class DashboardScreen extends ConsumerWidget {
                         child: Column(
                           children: [
                             Padding(
-                              padding: const EdgeInsets.only(bottom: 16),
+                              padding: EdgeInsets.only(
+                                left: isWeb ? 0 : 20,
+                                right: isWeb ? 0 : 20,
+                                bottom: 14,
+                              ),
                               child: ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 1100),
                                 child: SubscriptionEnquiryDesk(

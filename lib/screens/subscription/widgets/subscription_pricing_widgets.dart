@@ -347,9 +347,14 @@ class SubscriptionEnquiryDesk extends StatelessWidget {
     final subColor =
         isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B);
 
+    final isMobile = MediaQuery.of(context).size.width < 520;
+
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+      padding: EdgeInsets.symmetric(
+        horizontal: isMobile ? 16 : 24,
+        vertical: isMobile ? 14 : 20,
+      ),
       decoration: BoxDecoration(
         color: cardBg,
         borderRadius: BorderRadius.circular(16),
@@ -363,7 +368,94 @@ class SubscriptionEnquiryDesk extends StatelessWidget {
             ),
         ],
       ),
-      child: Wrap(
+      child: isMobile
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  'Need Help? SirfBill Pharma Support Desk',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w800,
+                    color: titleColor,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  'Reach Out To Our Team For Support, Billing Help, or General Enquiries.',
+                  style: TextStyle(fontSize: 12, color: subColor),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton.icon(
+                        onPressed: onWhatsAppTap,
+                        icon: const Icon(Icons.chat_rounded, size: 15),
+                        label: const FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            'WhatsApp Inquiry',
+                            style: TextStyle(
+                                fontSize: 12.5, fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF16A34A),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 10),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: onCallTap,
+                        icon: Icon(
+                          Icons.call_rounded,
+                          size: 15,
+                          color: isDark
+                              ? const Color(0xFF4ADE80)
+                              : const Color(0xFF166534),
+                        ),
+                        label: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            'Call: +91 8100463128',
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                              color: isDark
+                                  ? const Color(0xFF4ADE80)
+                                  : const Color(0xFF166534),
+                            ),
+                          ),
+                        ),
+                        style: OutlinedButton.styleFrom(
+                          side: BorderSide(
+                            color: isDark
+                                ? const Color(0xFF22C55E)
+                                : const Color(0xFF166534),
+                          ),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 10, vertical: 10),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            )
+          : Wrap(
         alignment: WrapAlignment.spaceBetween,
         crossAxisAlignment: WrapCrossAlignment.center,
         spacing: 16,
