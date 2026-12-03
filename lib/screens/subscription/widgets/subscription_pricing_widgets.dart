@@ -396,7 +396,7 @@ class SubscriptionEnquiryDesk extends StatelessWidget {
                 onPressed: onWhatsAppTap,
                 icon: const Icon(Icons.chat_rounded, size: 17),
                 label: const Text(
-                  'WhatsApp',
+                  'WhatsApp Inquiry',
                   style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
                 ),
                 style: ElevatedButton.styleFrom(
@@ -422,7 +422,7 @@ class SubscriptionEnquiryDesk extends StatelessWidget {
                       : const Color(0xFF166534),
                 ),
                 label: Text(
-                  'Call: 9836723590',
+                  'Call: +91 6289171798',
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
