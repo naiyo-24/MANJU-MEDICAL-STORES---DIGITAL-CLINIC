@@ -449,18 +449,20 @@ class _RoleLoginScreenState extends ConsumerState<RoleLoginScreen> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         SizedBox(
-          height: logoHeight * 0.9,
+          height: logoHeight * 0.65,
           child: OverflowBox(
             maxHeight: logoHeight * 2.8,
             alignment: isCompact ? Alignment.center : Alignment.centerLeft,
-            child: Image.asset(
-              isDark ? 'assets/icon.png' : 'assets/iconn.png',
-              height: logoHeight * 2.8,
-              fit: BoxFit.contain,
+            child: Transform.translate(
+              offset: Offset(isCompact ? 0 : -28, 0),
+              child: Image.asset(
+                isDark ? 'assets/icon.png' : 'assets/iconn.png',
+                height: logoHeight * 2.8,
+                fit: BoxFit.contain,
+              ),
             ),
           ),
         ),
-        SizedBox(height: vSpacing),
         Text(
           'Welcome to',
           textAlign: isCompact ? TextAlign.center : TextAlign.start,
