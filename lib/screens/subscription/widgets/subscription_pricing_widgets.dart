@@ -374,7 +374,7 @@ class SubscriptionEnquiryDesk extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Need Help? Subscription Enquiry Desk',
+                'Need Help? SirfBill Pharma Support Desk',
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
@@ -383,7 +383,7 @@ class SubscriptionEnquiryDesk extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                'Reach out to our team for plan guidance, GST invoices, or renewals.',
+                'Reach Out To Our Team For Support, Billing Help, or General Enquiries.',
                 style: TextStyle(fontSize: 12.5, color: subColor),
               ),
             ],

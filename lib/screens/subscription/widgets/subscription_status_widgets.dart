@@ -200,7 +200,7 @@ class SubscriptionLicenseBanner extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                'Valid until $validUntil • Full Billing Counter, Lab Test & CRM Access',
+                'Valid until $validUntil • Billing Counter, Lab Test & CRM Access',
                 style: TextStyle(fontSize: 12.5, color: subColor),
               ),
             ],

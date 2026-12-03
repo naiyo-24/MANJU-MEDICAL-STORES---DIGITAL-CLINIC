@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../providers/theme_provider.dart';
 import '../../services/windows_auto_updater.dart';
+import '../subscription/widgets/subscription_pricing_widgets.dart';
 import 'widgets/subscription_dashboard_button.dart';
 
 class DashboardScreen extends ConsumerWidget {
@@ -554,6 +556,27 @@ class DashboardScreen extends ConsumerWidget {
                         ),
                         child: Column(
                           children: [
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 1100),
+                                child: SubscriptionEnquiryDesk(
+                                  isDark: isDark,
+                                  onWhatsAppTap: () async {
+                                    final uri = Uri.parse(
+                                      'https://wa.me/916289171798?text=${Uri.encodeComponent('Hi SirfBill Pharma Support Team, I Need Assistance With SirfBill Pharma. Please help.')}',
+                                    );
+                                    await launchUrl(
+                                      uri,
+                                      mode: LaunchMode.externalApplication,
+                                    );
+                                  },
+                                  onCallTap: () async {
+                                    await launchUrl(Uri.parse('tel:+919836723590'));
+                                  },
+                                ),
+                              ),
+                            ),
                             FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Row(
