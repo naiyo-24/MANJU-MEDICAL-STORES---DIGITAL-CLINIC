@@ -441,12 +441,12 @@ class _CounterDashboardState extends ConsumerState<CounterDashboard> {
               height: isDesktop ? 46 : 30,
               width: isDesktop ? 130 : 90,
               child: OverflowBox(
-                maxHeight: isDesktop ? 115 : 75,
-                maxWidth: isDesktop ? 150 : 110,
+                maxHeight: isDesktop ? 135 : 88,
+                maxWidth: isDesktop ? 175 : 125,
                 alignment: Alignment.centerLeft,
                 child: Image.asset(
                   isDark ? 'assets/icon.png' : 'assets/iconn.png',
-                  height: isDesktop ? 115 : 75,
+                  height: isDesktop ? 135 : 88,
                   fit: BoxFit.contain,
                 ),
               ),
