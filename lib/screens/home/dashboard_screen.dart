@@ -384,17 +384,19 @@ class DashboardScreen extends ConsumerWidget {
                               ),
                             ),
 
-                            const SizedBox(height: 24),
-                            Center(
-                              child: Text(
-                                'CLINICAL WORKSPACE!',
-                                style: TextStyle(
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.bold,
-                                  letterSpacing: 1.5,
-                                  color: isDark
-                                      ? const Color(0xFF94A3B8)
-                                      : const Color(0xFF64748B),
+                            Transform.translate(
+                              offset: Offset(0, isWeb ? -55 : -30),
+                              child: Center(
+                                child: Text(
+                                  'CLINICAL WORKSPACE!',
+                                  style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.bold,
+                                    letterSpacing: 1.5,
+                                    color: isDark
+                                        ? const Color(0xFF94A3B8)
+                                        : const Color(0xFF64748B),
+                                  ),
                                 ),
                               ),
                             ),
