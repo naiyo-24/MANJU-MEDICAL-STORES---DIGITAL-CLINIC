@@ -370,33 +370,36 @@ class DashboardScreen extends ConsumerWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Center(
-                              child: Image.asset(
-                                isDark
-                                    ? 'assets/icon.png'
-                                    : 'assets/iconn.png',
-                                height: isWeb ? 320 : 200,
-                                fit: BoxFit.contain,
-                                errorBuilder: (_, _, _) => const Icon(
-                                  Icons.local_hospital,
-                                  color: Color(0xFF166534),
-                                  size: 40,
+                              child: SizedBox(
+                                height: isWeb ? 130 : 95,
+                                child: OverflowBox(
+                                  maxHeight: isWeb ? 320 : 210,
+                                  child: Image.asset(
+                                    isDark
+                                        ? 'assets/icon.png'
+                                        : 'assets/iconn.png',
+                                    height: isWeb ? 320 : 210,
+                                    fit: BoxFit.contain,
+                                    errorBuilder: (_, _, _) => const Icon(
+                                      Icons.local_hospital,
+                                      color: Color(0xFF166534),
+                                      size: 40,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
 
-                            Transform.translate(
-                              offset: Offset(0, isWeb ? -55 : -30),
-                              child: Center(
-                                child: Text(
-                                  'CLINICAL WORKSPACE!',
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.bold,
-                                    letterSpacing: 1.5,
-                                    color: isDark
-                                        ? const Color(0xFF94A3B8)
-                                        : const Color(0xFF64748B),
-                                  ),
+                            Center(
+                              child: Text(
+                                'CLINICAL WORKSPACE!',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                  letterSpacing: 1.5,
+                                  color: isDark
+                                      ? const Color(0xFF94A3B8)
+                                      : const Color(0xFF64748B),
                                 ),
                               ),
                             ),
