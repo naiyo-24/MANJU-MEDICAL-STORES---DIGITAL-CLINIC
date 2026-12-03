@@ -422,7 +422,7 @@ class SubscriptionEnquiryDesk extends StatelessWidget {
                       : const Color(0xFF166534),
                 ),
                 label: Text(
-                  'Call: +91 6289171798',
+                  'Call: +91 8100463128',
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,

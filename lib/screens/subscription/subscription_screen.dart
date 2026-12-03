@@ -51,13 +51,13 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
 
   Future<void> _openWhatsApp() async {
     final uri = Uri.parse(
-      'https://wa.me/916289171798?text=${Uri.encodeComponent('Hi SirfBill Pharma Team, I have an enquiry regarding the Subscription plans. Please assist.')}',
+      'https://wa.me/918100463128?text=${Uri.encodeComponent('Hi SirfBill Pharma Team, I have an enquiry regarding the Subscription plans. Please assist.')}',
     );
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 
   Future<void> _openDialer() async {
-    await launchUrl(Uri.parse('tel:+919836723590'));
+    await launchUrl(Uri.parse('tel:+918100463128'));
   }
 
   @override
@@ -73,10 +73,15 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
         leadingWidth: 150,
         leading: Padding(
           padding: const EdgeInsets.only(left: 16, top: 8, bottom: 8),
-          child: Image.asset(
-            isDark ? 'assets/icon.png' : 'assets/iconn.png',
-            fit: BoxFit.contain,
+          child: OverflowBox(
+            maxHeight: 160,
+            maxWidth: 200,
             alignment: Alignment.centerLeft,
+            child: Image.asset(
+              isDark ? 'assets/icon.png' : 'assets/iconn.png',
+              height: 160,
+              fit: BoxFit.contain,
+            ),
           ),
         ),
         centerTitle: true,
