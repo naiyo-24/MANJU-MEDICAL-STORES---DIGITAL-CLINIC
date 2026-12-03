@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:video_player/video_player.dart';
 import '../../themes/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -10,47 +11,68 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  VideoPlayerController? _controller;
+  bool _navigated = false;
+
   @override
   void initState() {
     super.initState();
-    // Wait for 3 seconds then navigate to Dashboard
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) {
-        context.go('/dashboard');
+    _initVideo();
+    // Fallback navigation in case video fails or stalls
+    Future.delayed(const Duration(seconds: 5), _goToDashboard);
+  }
+
+  Future<void> _initVideo() async {
+    try {
+      final controller = VideoPlayerController.asset('assets/Loader.mp4');
+      await controller.initialize();
+      await controller.setVolume(0.0); // Required for Web autoplay
+      if (!mounted) {
+        await controller.dispose();
+        return;
       }
-    });
+      controller.addListener(() {
+        if (controller.value.isInitialized &&
+            controller.value.position >= controller.value.duration &&
+            controller.value.duration > Duration.zero) {
+          _goToDashboard();
+        }
+      });
+      setState(() => _controller = controller);
+      await controller.play();
+    } catch (_) {
+      _goToDashboard();
+    }
+  }
+
+  void _goToDashboard() {
+    if (_navigated || !mounted) return;
+    _navigated = true;
+    context.go('/dashboard');
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final isDarkMode = Theme.of(context).brightness == Brightness.dark;
-
+    final controller = _controller;
     return Scaffold(
+      backgroundColor: Colors.white,
       body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image.asset(
-                isDarkMode ? 'assets/LOGO_DM.png' : 'assets/LOGO.png',
-                height: 150,
-                cacheHeight: 450, // Added to prevent excessive memory usage
-                fit: BoxFit.contain,
+        child: controller != null && controller.value.isInitialized
+            ? AspectRatio(
+                aspectRatio: controller.value.aspectRatio,
+                child: VideoPlayer(controller),
+              )
+            : CircularProgressIndicator(
+                color: AppColors.primary,
+                strokeWidth: 3.5,
+                strokeCap: StrokeCap.round,
               ),
-              const SizedBox(height: 60),
-              SizedBox(
-                width: 40,
-                height: 40,
-                child: CircularProgressIndicator(
-                  color: AppColors.primary,
-                  strokeWidth: 3.5,
-                  strokeCap: StrokeCap.round,
-                ),
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

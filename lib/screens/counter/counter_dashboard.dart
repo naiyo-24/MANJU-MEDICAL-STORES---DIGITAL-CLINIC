@@ -438,7 +438,7 @@ class _CounterDashboardState extends ConsumerState<CounterDashboard> {
             ),
             SizedBox(width: isDesktop ? 12 : 8),
             Image.asset(
-              isDark ? 'assets/LOGO_DM.png' : 'assets/LOGO.png',
+              isDark ? 'assets/iconn.png' : 'assets/icon.png',
               height: isDesktop ? 46 : 30,
               width: isDesktop
                   ? null

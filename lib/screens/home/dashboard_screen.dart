@@ -372,8 +372,8 @@ class DashboardScreen extends ConsumerWidget {
                             Center(
                               child: Image.asset(
                                 isDark
-                                    ? 'assets/LOGO_DM.png'
-                                    : 'assets/LOGO.png',
+                                    ? 'assets/iconn.png'
+                                    : 'assets/icon.png',
                                 height: isWeb ? 180 : 120,
                                 fit: BoxFit.contain,
                                 errorBuilder: (_, _, _) => const Icon(
