@@ -136,9 +136,9 @@ flutter_launcher_icons:
 
 flutter_native_splash:
   color: "#ffffff"
-  image: "assets/LOGO.png"
+  image: "assets/iconn.png"
   color_dark: "#1E293B"
-  image_dark: "assets/LOGO_DM.png"
+  image_dark: "assets/icon.png"
   android: true
   ios: true
   web: false
