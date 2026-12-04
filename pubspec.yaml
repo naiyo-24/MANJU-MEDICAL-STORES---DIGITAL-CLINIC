@@ -119,7 +119,7 @@ flutter:
   # see https://flutter.dev/to/font-from-package
 
 flutter_launcher_icons:
-  image_path: "assets/desktop_icon.png"
+  image_path: "assets/iconn.png"
   android: true
   ios: true
   web:
@@ -129,10 +129,10 @@ flutter_launcher_icons:
     theme_color: "#0175C2"
   windows:
     generate: true
-    image_path: "assets/desktop_icon.png"
+    image_path: "assets/iconn.png"
   macos:
     generate: true
-    image_path: "assets/desktop_icon.png"
+    image_path: "assets/iconn.png"
 
 flutter_native_splash:
   color: "#ffffff"
