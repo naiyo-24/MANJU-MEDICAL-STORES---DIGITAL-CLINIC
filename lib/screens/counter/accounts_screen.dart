@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/server_time_helper.dart';
 import '../../services/export_service.dart';
 import '../../widgets/custom_pagination.dart';
 import 'package:intl/intl.dart';
@@ -202,7 +203,7 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
                           return;
                         }
 
-                        final now = DateTime.now();
+                        final now = ServerTimeHelper.nowIst();
                         final payload = {
                           "date": now.toUtc().toIso8601String(),
                           "amount": double.tryParse(amountCtrl.text) ?? 0.0,

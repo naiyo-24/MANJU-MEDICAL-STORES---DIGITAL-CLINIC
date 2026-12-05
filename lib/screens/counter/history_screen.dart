@@ -1,6 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
+import '../../utils/server_time_helper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/counter_providers.dart';
 import 'dart:typed_data';
@@ -54,7 +55,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     List<Map<String, dynamic>> allTransactions, {
     String? overrideDateRange,
   }) {
-    final now = DateTime.now();
+    final now = ServerTimeHelper.nowIst();
     final targetRange = overrideDateRange ?? _activeDateRange;
     
     return allTransactions.where((tx) {

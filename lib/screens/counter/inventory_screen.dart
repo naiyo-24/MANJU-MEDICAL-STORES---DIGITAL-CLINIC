@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import '../../utils/server_time_helper.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:linked_scroll_controller/linked_scroll_controller.dart';
@@ -122,7 +123,7 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
   void _onDateFilterChanged(String filter) {
     setState(() {
       _selectedDateFilter = filter;
-      final now = DateTime.now();
+      final now = ServerTimeHelper.nowIst();
       switch (filter) {
         case 'Today':
           _startDate = DateTime(now.year, now.month, now.day);

@@ -3,6 +3,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../router/app_router.dart' as import_router;
 import 'api_constants.dart';
+import '../utils/server_time_helper.dart';
 
 class ApiClient {
   static final ApiClient _instance = ApiClient._internal();
@@ -37,6 +38,9 @@ class ApiClient {
           return handler.next(options);
         },
         onResponse: (response, handler) {
+          ServerTimeHelper.syncFromHttpDateHeader(
+            response.headers.value('date'),
+          );
           return handler.next(response);
         },
         onError: (DioException e, handler) {
