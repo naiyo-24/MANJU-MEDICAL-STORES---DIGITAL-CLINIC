@@ -443,7 +443,9 @@ class SubscriptionInvoicesTable extends StatelessWidget {
               }
               return SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
-                child: DataTable(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minWidth: constraints.maxWidth),
+                  child: DataTable(
               headingRowHeight: 40,
               dataRowMinHeight: 46,
               dataRowMaxHeight: 52,
@@ -532,6 +534,7 @@ class SubscriptionInvoicesTable extends StatelessWidget {
                   ],
                 );
               }).toList(),
+                  ),
                 ),
               );
             },
