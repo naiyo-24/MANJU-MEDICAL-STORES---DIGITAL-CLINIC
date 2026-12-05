@@ -1,4 +1,5 @@
 import '../config/api_client.dart';
+import '../utils/server_time_helper.dart';
 import 'inventory_service.dart';
 import '../config/api_constants.dart';
 
@@ -159,6 +160,7 @@ class BillingService {
       );
 
       if (response.statusCode == 200) {
+        ServerTimeHelper.syncFromHttpDateHeader(response.headers.value('date'));
         return response.data;
       } else {
         throw Exception('Failed to fetch POS history: ${response.data}');

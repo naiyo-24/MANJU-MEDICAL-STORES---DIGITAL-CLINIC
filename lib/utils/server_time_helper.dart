@@ -25,6 +25,33 @@ class ServerTimeHelper {
     }
   }
 
+  /// Syncs local clock offset from a standard HTTP `Date` header (RFC 1123 GMT),
+  /// e.g. `Sat, 05 Dec 2026 08:18:40 GMT`. Works on both Web and Native.
+  static void syncFromHttpDateHeader(String? dateHeader) {
+    if (dateHeader == null || dateHeader.trim().isEmpty) return;
+    final match = RegExp(
+      r'^[A-Za-z]{3},\s+(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})\s+(\d{2}):(\d{2}):(\d{2})\s+GMT$',
+    ).firstMatch(dateHeader.trim());
+    if (match == null) return;
+
+    const months = {
+      'Jan': 1, 'Feb': 2, 'Mar': 3, 'Apr': 4, 'May': 5, 'Jun': 6,
+      'Jul': 7, 'Aug': 8, 'Sep': 9, 'Oct': 10, 'Nov': 11, 'Dec': 12,
+    };
+    final month = months[match.group(2)];
+    if (month == null) return;
+
+    final utc = DateTime.utc(
+      int.parse(match.group(3)!),
+      month,
+      int.parse(match.group(1)!),
+      int.parse(match.group(4)!),
+      int.parse(match.group(5)!),
+      int.parse(match.group(6)!),
+    );
+    syncFromServerUtc(utc);
+  }
+
   // --- Current Time (IST) ---
   /// Returns the current server-synced time in IST (UTC+5:30).
   static DateTime nowIst() {
