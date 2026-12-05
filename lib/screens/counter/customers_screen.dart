@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../utils/server_time_helper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/counter_providers.dart';
 import '../../themes/app_colors.dart';
@@ -289,7 +290,7 @@ class _CustomersScreenState extends ConsumerState<CustomersScreen> {
                                     if (c['raw_created_at'] == null) return false;
                                     try {
                                       final dt = DateTime.parse(c['raw_created_at']).toLocal();
-                                      final now = DateTime.now();
+                                      final now = ServerTimeHelper.nowIst();
                                       return dt.month == now.month && dt.year == now.year;
                                     } catch (e) {
                                       return false;
@@ -1736,7 +1737,7 @@ Icon(
                                     (h['amount'] as num?)?.toDouble() ?? 0.0;
                                 return InkWell(
                                   onTap: () async {
-                                    final dt = date ?? DateTime.now();
+                                    final dt = date ?? ServerTimeHelper.nowIst();
                                     final itemsList =
                                         (h['items_detail'] as List?)
                                             ?.map(
