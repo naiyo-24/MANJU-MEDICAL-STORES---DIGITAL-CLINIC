@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../../utils/server_time_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
@@ -457,10 +458,9 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
               BillingService.getPosHistory(days: 30).then((res) {
                 final historyList = res['history'] as List? ?? [];
                 final mapped = historyList.map((item) {
-                  String dateStr = item['date']?.toString() ?? '';
-                  dateStr = dateStr.replaceAll(' ', 'T');
-                  if (dateStr.endsWith('Z')) dateStr = dateStr.substring(0, dateStr.length - 1);
-                  final dt = DateTime.tryParse(dateStr) ?? DateTime.now();
+                  final dateStr =
+                      (item['date']?.toString() ?? '').replaceAll(' ', 'T');
+                  final dt = ServerTimeHelper.parseToIst(dateStr);
 
                   final rawItems = (item['items_detail'] as List?)
                           ?.map((i) => Map<String, dynamic>.from(i))
@@ -995,7 +995,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                                           : ref.read(billingProvider).selectedDoctorName,
                                       paymentMethod: ref.read(billingProvider).paymentMethod,
                                       shopSettings: currentSettings,
-                                      billingDate: DateTime.now(),
+                                      billingDate: ServerTimeHelper.nowIst(),
                                       logoBytes: logoBytes,
                                       qrBytes: qrBytes,
                                     );
@@ -1066,7 +1066,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
                                           : ref.read(billingProvider).selectedDoctorName,
                                       paymentMethod: ref.read(billingProvider).paymentMethod,
                                       shopSettings: currentSettings,
-                                      billingDate: DateTime.now(),
+                                      billingDate: ServerTimeHelper.nowIst(),
                                     );
                                     final result = await FileDownloadHelper.saveFile(
                                       name: 'Bill_$invoiceNo',
@@ -1372,7 +1372,7 @@ class _BillingScreenState extends ConsumerState<BillingScreen> {
         tax: _gstAmount,
         grandTotal: _grandTotal,
         items: List.from(_currentBill),
-        createdAt: DateTime.now(),
+        createdAt: ServerTimeHelper.nowIst(),
         format: ref.read(billingProvider).selectedFormat,
         shopSettings: currentSettings != null
             ? Map<String, dynamic>.from(currentSettings)

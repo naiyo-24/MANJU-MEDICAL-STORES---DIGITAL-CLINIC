@@ -1,4 +1,5 @@
 import 'dart:ui' as ui;
+import '../../utils/server_time_helper.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -1738,11 +1739,11 @@ class _DashboardLiveClockState extends State<_DashboardLiveClock> {
   @override
   void initState() {
     super.initState();
-    _now = DateTime.now();
+    _now = ServerTimeHelper.nowIst();
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) {
         setState(() {
-          _now = DateTime.now();
+          _now = ServerTimeHelper.nowIst();
         });
       }
     });
