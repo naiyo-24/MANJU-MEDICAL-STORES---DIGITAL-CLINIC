@@ -96,7 +96,7 @@ class SubscriptionHeaderSection extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'Fast GST Billing, Smart Inventory, Lab Reports & Patient CRM • Everything You Need To Grow Effortlessly.',
+          'End-to-End Pharmacy Billing, Lab Tests & Patient CRM — Everything to Build Stronger Client Relationships in One Subscription.',
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: isCompact ? 13 : 15,
