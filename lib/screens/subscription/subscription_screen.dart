@@ -64,22 +64,23 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bgColor = isDark ? const Color(0xFF0F172A) : const Color(0xFFF4FBF7);
+    final isMobileAppBar = MediaQuery.of(context).size.width < 600;
 
     return Scaffold(
       backgroundColor: bgColor,
       appBar: AppBar(
-        toolbarHeight: 88,
+        toolbarHeight: isMobileAppBar ? 64 : 88,
         automaticallyImplyLeading: false,
-        leadingWidth: 150,
+        leadingWidth: isMobileAppBar ? 76 : 150,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 16, top: 8, bottom: 8),
+          padding: const EdgeInsets.only(left: 12, top: 8, bottom: 8),
           child: OverflowBox(
-            maxHeight: 160,
-            maxWidth: 200,
+            maxHeight: isMobileAppBar ? 72 : 160,
+            maxWidth: isMobileAppBar ? 80 : 200,
             alignment: Alignment.centerLeft,
             child: Image.asset(
               isDark ? 'assets/icon.png' : 'assets/iconn.png',
-              height: 160,
+              height: isMobileAppBar ? 72 : 160,
               fit: BoxFit.contain,
             ),
           ),
@@ -87,16 +88,19 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
         centerTitle: true,
         backgroundColor: isDark ? const Color(0xFF1E293B) : Colors.white,
         elevation: 0,
-        title: Text(
-          'Subscription Plans',
-          style: TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w800,
-            color: isDark ? Colors.white : const Color(0xFF1E293B),
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            'Subscription Plans',
+            style: TextStyle(
+              fontSize: isMobileAppBar ? 17 : 22,
+              fontWeight: FontWeight.w800,
+              color: isDark ? Colors.white : const Color(0xFF1E293B),
+            ),
           ),
         ),
         actions: [
-          if (MediaQuery.of(context).size.width >= 600) ...[
+          if (!isMobileAppBar) ...[
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 6),
               child: SubscriptionLiveClock(isDark: isDark),
@@ -124,29 +128,37 @@ class _SubscriptionScreenState extends ConsumerState<SubscriptionScreen> {
               color: isDark ? Colors.white : const Color(0xFF1E293B),
             ),
           ),
-          const SizedBox(width: 6),
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 22),
-            child: OutlinedButton.icon(
+          if (isMobileAppBar)
+            IconButton(
+              tooltip: 'Logout',
               onPressed: () => context.go('/dashboard'),
-              icon: const Icon(Icons.logout_rounded, size: 16, color: Colors.red),
-              label: const Text(
-                'Logout',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.red,
+              icon: const Icon(Icons.logout_rounded, color: Colors.red),
+            )
+          else ...[
+            const SizedBox(width: 6),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 22),
+              child: OutlinedButton.icon(
+                onPressed: () => context.go('/dashboard'),
+                icon: const Icon(Icons.logout_rounded, size: 16, color: Colors.red),
+                label: const Text(
+                  'Logout',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.red,
+                  ),
                 ),
-              ),
-              style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: Colors.red),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+                style: OutlinedButton.styleFrom(
+                  side: const BorderSide(color: Colors.red),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(width: 14),
+            const SizedBox(width: 14),
+          ],
         ],
       ),
       body: LayoutBuilder(
