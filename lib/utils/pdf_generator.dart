@@ -1,4 +1,6 @@
+import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
+import 'package:qr/qr.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:flutter/services.dart' show rootBundle;
@@ -201,7 +203,63 @@ class PdfGenerator {
 
     if (qrBytes != null) {
       qrImage = pw.MemoryImage(qrBytes);
-    } else if (shopSettings?['qr_url'] != null &&
+    } else if (shopSettings?['upi_id'] != null &&
+        shopSettings!['upi_id'].toString().trim().isNotEmpty) {
+      final upiId = shopSettings['upi_id'].toString().trim();
+      final shop = (shopSettings['shop_name'] ?? 'SirfBill Pharmacy')
+          .toString()
+          .trim();
+      final double amount = grandTotal > 0 ? grandTotal : 0.0;
+      final upiUri = amount > 0
+          ? 'upi://pay?pa=$upiId&pn=${Uri.encodeComponent(shop)}&am=${amount.toStringAsFixed(2)}&cu=INR'
+          : 'upi://pay?pa=$upiId&pn=${Uri.encodeComponent(shop)}&cu=INR';
+      try {
+        final qrCode = QrCode.fromData(
+          data: upiUri,
+          errorCorrectLevel: QrErrorCorrectLevel.M,
+        );
+        final qrMatrix = QrImage(qrCode);
+        const int pxSize = 240;
+        const int quietZone = 2;
+        final int moduleCount = qrMatrix.moduleCount;
+        final double cellSize = pxSize / (moduleCount + quietZone * 2);
+
+        final recorder = ui.PictureRecorder();
+        final canvas = ui.Canvas(recorder);
+        final whitePaint = ui.Paint()..color = const ui.Color(0xFFFFFFFF);
+        final blackPaint = ui.Paint()..color = const ui.Color(0xFF000000);
+        canvas.drawRect(
+          ui.Rect.fromLTWH(0, 0, pxSize.toDouble(), pxSize.toDouble()),
+          whitePaint,
+        );
+        for (int r = 0; r < moduleCount; r++) {
+          for (int c = 0; c < moduleCount; c++) {
+            if (qrMatrix.isDark(r, c)) {
+              canvas.drawRect(
+                ui.Rect.fromLTWH(
+                  (c + quietZone) * cellSize,
+                  (r + quietZone) * cellSize,
+                  cellSize,
+                  cellSize,
+                ),
+                blackPaint,
+              );
+            }
+          }
+        }
+        final picture = recorder.endRecording();
+        final img = await picture.toImage(pxSize, pxSize);
+        final byteData = await img.toByteData(format: ui.ImageByteFormat.png);
+        if (byteData != null) {
+          qrImage = pw.MemoryImage(byteData.buffer.asUint8List());
+        }
+      } catch (e) {
+        // Fallback to qr_url below if dynamic QR generation fails
+      }
+    }
+
+    if (qrImage == null &&
+        shopSettings?['qr_url'] != null &&
         shopSettings!['qr_url'].toString().trim().isNotEmpty) {
       String url = shopSettings['qr_url'].toString().trim();
       if (_cachedQrUrl == url && _cachedQrBytes != null) {
