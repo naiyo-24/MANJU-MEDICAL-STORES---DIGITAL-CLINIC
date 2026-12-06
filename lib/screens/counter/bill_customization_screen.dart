@@ -304,6 +304,7 @@ class _BillCustomizationScreenState
       final shopSettingsMap = settings.toMap();
       shopSettingsMap['logo_url'] = _logoUrl;
       shopSettingsMap['qr_url'] = _qrUrl;
+      shopSettingsMap['upi_id'] = _upiIdCtrl.text.trim();
 
       final bytes = await PdfGenerator.generateBill(
         items: dummyItems,
@@ -917,8 +918,8 @@ class _BillCustomizationScreenState
                                           },
                                           borderRadius: BorderRadius.circular(8),
                                           color: Theme.of(context).brightness == Brightness.dark ? Colors.grey[400] : const Color(0xFF64748B),
-                                          selectedColor: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF052E16) : const Color(0xFF22C55E),
-                                          fillColor: Theme.of(context).brightness == Brightness.dark ? Colors.transparent : const Color(0xFFF1F8F5),
+                                          selectedColor: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF4ADE80) : const Color(0xFF22C55E),
+                                          fillColor: Theme.of(context).brightness == Brightness.dark ? const Color(0xFF064E3B).withValues(alpha: 0.55) : const Color(0xFFF1F8F5),
                                           children: const [
                                             Padding(
                                               padding: EdgeInsets.symmetric(horizontal: 12),
