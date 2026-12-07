@@ -61,7 +61,7 @@ class PdfGenerator {
     }
     if (_cachedDefaultLogo == null) {
       try {
-        final ByteData data = await rootBundle.load('assets/LOGO.png');
+        final ByteData data = await rootBundle.load('assets/iconn.png');
         _cachedDefaultLogo = data.buffer.asUint8List();
       } catch (_) {}
     }
@@ -192,7 +192,7 @@ class PdfGenerator {
     if (logoImage == null) {
       try {
         if (_cachedDefaultLogo == null) {
-          final ByteData data = await rootBundle.load('assets/LOGO.png');
+          final ByteData data = await rootBundle.load('assets/iconn.png');
           _cachedDefaultLogo = data.buffer.asUint8List();
         }
         logoImage = pw.MemoryImage(_cachedDefaultLogo!);

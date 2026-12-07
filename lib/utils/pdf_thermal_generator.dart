@@ -74,7 +74,7 @@ class PdfThermalGenerator {
               mainAxisSize: pw.MainAxisSize.min,
               children: [
               if (logoImage != null)
-                pw.Image(logoImage, width: 50, height: 50),
+                pw.Image(logoImage, width: 50, height: 50, fit: pw.BoxFit.contain),
               pw.SizedBox(height: 5),
               pw.Text(
                 shopName,
