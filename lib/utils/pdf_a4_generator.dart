@@ -59,8 +59,8 @@ class PdfA4Generator {
                 children: [
                   if (logoImage != null)
                     pw.Container(
-                      width: format == 'A4' ? 65 : 40,
-                      height: format == 'A4' ? 65 : 40,
+                      width: format == 'A4' ? 85 : 52,
+                      height: format == 'A4' ? 85 : 52,
                       child: pw.Image(logoImage, fit: pw.BoxFit.contain),
                     ),
                   pw.SizedBox(width: 8),

@@ -170,8 +170,8 @@ class PdfA5Generator {
           children: [
             if (logoImage != null)
               pw.Container(
-                width: 40,
-                height: 40,
+                width: 52,
+                height: 52,
                 child: pw.Image(logoImage, fit: pw.BoxFit.contain),
               ),
             pw.SizedBox(width: 8),
