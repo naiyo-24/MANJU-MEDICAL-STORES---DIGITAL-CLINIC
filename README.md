@@ -830,6 +830,32 @@ Build your UI using `ConsumerWidget` instead of `StatefulWidget`. Use `ref.watch
 ### Step 5: The Route (`router.dart`)
 Finally, map your new screen in `GoRouter`. If the screen requires the user to be logged in, make sure it sits behind the Auth Guard redirect logic.
 
+## 🔄 Frontend ↔ Backend Architecture
+
+SirfBill Pharma connects the Flutter frontend (Web, Windows Desktop, Android, iOS) to the FastAPI backend (`SirfBill-Pharma_backend`) backed by PostgreSQL 15 and Redis (with fail-open resilience).
+
+```mermaid
+flowchart LR
+    Client["Flutter App<br/>(Web / Windows / Mobile)"] -->|"HTTPS + Bearer Token"| Nginx["Nginx Reverse Proxy<br/>(no-cache for .html/.json/.js)"]
+    Nginx -->|"REST + HTTP Date Header"| API["FastAPI Backend<br/>(sirfapi.vwings247.me)"]
+    API -->|"Row-locked Transactions & Queries"| PG[("PostgreSQL 15")]
+    API -->|"Versioned Cache (inv:shop:id:version)"| Redis[("Redis Cache<br/>Fail-Open")]
+    Client -->|"ServerTimeHelper<br/>(HTTP Date -> IST UTC+5:30)"| Client
+```
+
+### Core Modules Covered
+- **POS & Billing (`routes/pos_admin.py`):** Row-locked stock deduction (`with_for_update()`), invoice creation, rectification, and 30-day history.
+- **Inventory & Manufacturers (`routes/shop_admin.py`, `routes/manufacturer_admin.py`):** Multi-tenant inventory CRUD, Excel imports, low-stock alerts, and manufacturer sync.
+- **Accounting & Ledger (`routes/accounts.py`, `routes/transactions.py`):** Double-entry income/expense tracking and cash/bank balances.
+- **GST Filing & Shop Settings (`routes/gst_filing.py`, `routes/shop_settings.py`):** GST filing uploads, shop branding, bank details, and dynamic UPI ID (`upi_id`) / QR fallback (`qr_url`).
+- **Desktop Auto-Update (`routes/app_update.py`):** Fetches latest Windows release from GitHub Releases API.
+
+### Recent Production Updates
+- **Server-Authoritative Date & Time (`lib/utils/server_time_helper.dart` & `lib/config/api_client.dart`):** Syncs `_serverOffset` from the backend's HTTP `Date` header on every API response and converts DB UTC timestamps to **IST (`UTC+5:30`)** across Billing, Counter Dashboard, History, Accounts, Inventory, and Customers.
+- **Dynamic UPI QR in Bills & Live Preview (`lib/utils/pdf_generator.dart` & `lib/screens/counter/bill_customization_screen.dart`):** Generates dynamic UPI QR codes (`upi://pay?pa=...&am=...&cu=INR`) from `upi_id` with `qr_url` fallback, and fixes dark-mode contrast for `Thermal` / `A4` / `A5` preview toggles.
+- **Default Bill Logo & Sizing (`pdf_generator.dart`, `pdf_a4_generator.dart`, `pdf_a5_generator.dart`, `pdf_thermal_generator.dart`):** Uses `assets/iconn.png` as the default fallback logo with `pw.BoxFit.contain` (`85×85` A4, `52×52` A5, `50×50` Thermal).
+- **Web Cache & App Icons (`nginx/nginx.conf`, `assets/desktop_icon.png`, `web/favicon.png`):** Configured Nginx to serve `.html`, `.json`, and `.js` with `no-cache, no-store, must-revalidate` so browsers immediately load new deployments.
+
 ## 🤝 Contributing
 Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make to SirfBill are **greatly appreciated**.
 
