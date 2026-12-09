@@ -251,39 +251,40 @@ class _UpdateDownloadDialogState extends State<_UpdateDownloadDialog> {
                 ),
               ),
               const SizedBox(height: 12),
-              Builder(
-                builder: (context) {
-                  final displayNotes = _sanitizeReleaseNotes(widget.updateInfo.releaseNotes);
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'What\'s New:',
-                        style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+            ],
+            Builder(
+              builder: (context) {
+                final displayNotes = _sanitizeReleaseNotes(widget.updateInfo.releaseNotes);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'What\'s New:',
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 6),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                        borderRadius: BorderRadius.circular(8),
                       ),
-                      const SizedBox(height: 6),
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(
-                          color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          displayNotes,
-                          style: TextStyle(
-                            fontSize: 12,
-                            height: 1.4,
-                            color: isDark ? Colors.grey[300] : const Color(0xFF334155),
-                          ),
+                      child: Text(
+                        displayNotes,
+                        style: TextStyle(
+                          fontSize: 12,
+                          height: 1.4,
+                          color: isDark ? Colors.grey[300] : const Color(0xFF334155),
                         ),
                       ),
-                    ],
-                  );
-                },
-              ),
-            ] else if (_isDownloading) ...[
-              const SizedBox(height: 8),
+                    ),
+                  ],
+                );
+              },
+            ),
+            if (_isDownloading) ...[
+              const SizedBox(height: 12),
               ClipRRect(
                 borderRadius: BorderRadius.circular(6),
                 child: LinearProgressIndicator(
