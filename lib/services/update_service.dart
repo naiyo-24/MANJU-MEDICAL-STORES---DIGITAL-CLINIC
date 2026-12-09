@@ -56,7 +56,7 @@ class UpdateService {
 
   /// Default GitHub repository manifest URL for SirfBill
   static const String defaultManifestUrl =
-      'https://github.com/naiyo-24/MANJU-MEDICAL-STORES---DIGITAL-CLINIC/releases/latest/download/latest.json';
+      'https://github.com/naiyo-24/SirfBill-Pharma_Frontend/releases/latest/download/latest.json';
 
   /// Fetches releases and returns UpdateManifest if a higher semver version is available.
   Future<UpdateManifest?> checkForUpdate() async {
@@ -112,7 +112,7 @@ class UpdateService {
     if (highestManifest == null) {
       try {
         final directAssetUri = Uri.parse(
-          'https://github.com/naiyo-24/MANJU-MEDICAL-STORES---DIGITAL-CLINIC/releases/latest/download/latest.json?_t=${DateTime.now().millisecondsSinceEpoch}',
+          'https://github.com/naiyo-24/SirfBill-Pharma_Frontend/releases/latest/download/latest.json?_t=${DateTime.now().millisecondsSinceEpoch}',
         );
         final request = http.Request('GET', directAssetUri)
           ..followRedirects = true
@@ -142,7 +142,7 @@ class UpdateService {
     if (highestManifest == null) {
       try {
         final apiUri = Uri.parse(
-          'https://api.github.com/repos/naiyo-24/MANJU-MEDICAL-STORES---DIGITAL-CLINIC/releases?_t=${DateTime.now().millisecondsSinceEpoch}',
+          'https://api.github.com/repos/naiyo-24/SirfBill-Pharma_Frontend/releases?_t=${DateTime.now().millisecondsSinceEpoch}',
         );
         final apiResp = await http.get(apiUri, headers: {
           'Accept': 'application/vnd.github.v3+json',
